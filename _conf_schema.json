@@ -1,0 +1,90 @@
+{
+  "servers": {
+    "description": "服务器列表（支持多服务器）",
+    "type": "template_list",
+    "hint": "每个服务器包含别名、主机地址、认证信息等",
+    "templates": {
+      "server": {
+        "name": "SSH服务器",
+        "items": {
+          "alias": {
+            "description": "服务器别名",
+            "type": "string",
+            "hint": "用于命令中引用该服务器（如 prod-server）"
+          },
+          "host": {
+            "description": "服务器地址",
+            "type": "string",
+            "hint": "IP地址或域名"
+          },
+          "port": {
+            "description": "SSH端口",
+            "type": "int",
+            "default": 22
+          },
+          "username": {
+            "description": "用户名",
+            "type": "string"
+          },
+          "password": {
+            "description": "密码",
+            "type": "string",
+            "hint": "与私钥二选一"
+          },
+          "private_key": {
+            "description": "私钥内容",
+            "type": "text",
+            "hint": "完整私钥内容，与密码二选一"
+          },
+          "allowed_upload_dirs": {
+            "description": "允许上传的目录",
+            "type": "list",
+            "default": [],
+            "hint": "白名单目录列表"
+          },
+          "allowed_download_dirs": {
+            "description": "允许下载的目录",
+            "type": "list",
+            "default": [],
+            "hint": "白名单目录列表"
+          }
+        }
+      }
+    }
+  },
+  "default_server": {
+    "description": "默认服务器别名",
+    "type": "string",
+    "default": "",
+    "hint": "不指定服务器时使用的默认服务器"
+  },
+  "max_file_size_mb": {
+    "description": "单文件最大大小(MB)",
+    "type": "int",
+    "default": 50,
+    "hint": "上传/下载文件的大小限制"
+  },
+  "allowed_file_extensions": {
+    "description": "允许传输的文件扩展名",
+    "type": "list",
+    "default": ["txt", "log", "json", "yaml", "yml", "csv", "md", "py", "sh", "conf", "xml", "ini"],
+    "hint": "留空则允许所有类型"
+  },
+  "download_cache_dir": {
+    "description": "本地下载缓存目录",
+    "type": "string",
+    "default": "",
+    "hint": "留空使用插件目录"
+  },
+  "idle_timeout": {
+    "description": "连接空闲超时(分钟)",
+    "type": "int",
+    "default": 30,
+    "hint": "超时后自动断开连接"
+  },
+  "connect_timeout": {
+    "description": "连接超时(秒)",
+    "type": "int",
+    "default": 10
+  }
+}

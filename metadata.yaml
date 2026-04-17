@@ -1,0 +1,6 @@
+name: astrbot_plugin_scp
+display_name: SCP文件传输
+desc: 独立的SCP/SFTP文件传输插件，支持多服务器管理、目录访问控制、文件大小限制等安全特性
+version: v1.0.0
+author: Rikka
+repo: https://github.com/Rikkawaii/astrbot_plugin_scp
