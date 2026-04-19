@@ -202,7 +202,7 @@ SCPPlugin (主类)
 
 ## 作者
 
-Rikka
+Rikkawaii
 
 ## 反馈与支持
 
