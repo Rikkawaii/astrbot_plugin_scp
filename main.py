@@ -39,9 +39,16 @@ class SCPPlugin(Star):
         # 检查缓存
         if server_alias in self.connections:
             conn_data = self.connections[server_alias]
-            # 更新最后使用时间
-            conn_data["last_used"] = asyncio.get_event_loop().time()
-            return conn_data["conn"]
+            conn = conn_data["conn"]
+            # 检查连接是否依然可用
+            if not conn.is_closing():
+                # 更新最后使用时间
+                conn_data["last_used"] = asyncio.get_event_loop().time()
+                return conn
+            else:
+                # 连接已意外关闭，清理缓存
+                logger.info(f"服务器 {server_alias} 的缓存连接已失效，准备重连...")
+                del self.connections[server_alias]
 
         # 获取服务器配置
         config = self.server_configs.get(server_alias)
@@ -521,11 +528,11 @@ class SCPPlugin(Star):
 
         for alias in to_remove:
             try:
+                conn_data = self.connections.pop(alias)
                 await conn_data["conn"].close()
-                del self.connections[alias]
-                logger.info(f"已断开空闲连接: {alias}")
+                logger.info(f"已断开并清理空闲连接: {alias}")
             except Exception as e:
-                logger.error(f"断开连接失败 {alias}: {e}")
+                logger.error(f"清理连接失败 {alias}: {e}")
 
     async def terminate(self):
         """插件终止时清理资源"""
@@ -625,7 +632,7 @@ class SCPPlugin(Star):
                 return "错误：未指定服务器别名且未配置默认服务器"
 
         # Execute directory listing
-        result = await self.scp_list_dir(server_alias, remote_path, user_id)
+        result = await self.scp_list_dir(server_alias, remote_path)
 
         if result["success"]:
             output = f"📁 目录: {server_alias}:{remote_path}\n\n"
